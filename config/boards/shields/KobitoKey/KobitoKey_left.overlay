@@ -51,10 +51,10 @@
  * 並びはどれも <右 左>。右のボールは右手から split で届き、左のボールはこの左手のもの。
  * ここは最初の値で、公開版(v1.0.1)と同じ動きになるように写した:
  *   右  カーソル 600cpi・加速なし
- *   左  スクロール専用。縦 1/15・横なし
+ *   左  スクロール専用。縦 1/4・横 1/15(前の個人用ファームと同じ)
  *   向き 公開版の sensor_rotation は 5°刻みの表を引くので、+24 は実際には 20°、
  *        -24 は -25° だった。その実際の角度を kc_ball が回す(センサー側では回さない)。
- *   自動レイヤー 右のボールで MOUSE(3) に 5 秒。キーを押してから 350ms は入らない
+ *   自動レイヤー 右のボールで MOUSE(5) に 5 秒。キーを押してから 350ms は入らない
  */
 / {
     /* ボールを動かすと入るレイヤー。抜けないキーはキーマップの MOUSE で「下と同じ」以外のキー */
@@ -94,40 +94,26 @@
         curve-exponent = <4 4>;
         idle-ms = <120>;
         scroll-x = <15 15>;
-        scroll-y = <8 15>;
+        scroll-y = <8 4>;
         scroll-invert-x = <0 0>;
         scroll-invert-y = <0 0>;     /* 実機で確かめた: 反転なしで合う(超改と同じ) */
-        scroll-no-x = <0 1>;
+        scroll-no-x = <0 0>;
         straight-lock = <0 0>;
         tick = <5 5>;
 
-        auto-layer = <3>;
+        auto-layer = <5>;
         auto-ms = <5000>;
         haptic-scroll = <0>;         /* 無印には振動が無い */
 
         base { layer = <0>; mode = <1 2>; };
-        /* 公開版: 改・超と同じレイヤーの役割(右のボール)。J 長押し(NUMBER)で Ctrl+矢印、K 長押し(FUNCTION)でタブ切替、
-         * P 長押し(SCROLL)でスクロール、Y 長押し(FINE SCROLL)で細かいスクロール */
-        number {
-            layer = <1>;
+        /* MOVE(英数のキーの長押し)の間だけ、右のボールでタブ切り替え(BobTail のエンコーダーの代わり)。
+         * 並びは <左 右 下 上> */
+        move {
+            layer = <3>;
             mode = <3 0>;
-            right-bindings = <&kp LC(LEFT)>, <&kp LC(RIGHT)>, <&kp LC(DOWN)>, <&kp LC(UP)>;
+            right-bindings = <&kp LC(PG_UP)>, <&kp LC(PG_DN)>, <&none>, <&none>;
         };
-        fn_layer {
-            layer = <2>;
-            mode = <3 0>;
-            right-bindings = <&kp LC(TAB)>, <&kp LC(LS(TAB))>, <&none>, <&none>;
-        };
-        mouse { layer = <3>; mode = <1 0>; };
-        scroll { layer = <4>; mode = <2 0>; };
-        fine_scroll {
-            /* スクロールの重さだけ 横 1/35・縦 1/20 に上書き。キーを打つに切り替えたときのキーも残してある */
-            layer = <5>;
-            mode = <2 0>;
-            scroll-x = <35 0>;
-            scroll-y = <20 0>;
-            right-bindings = <&kp LC(LEFT)>, <&kp LC(RIGHT)>, <&kp LC(DOWN)>, <&kp LC(UP)>;
-        };
+        mouse { layer = <5>; mode = <1 0>; };
     };
 
     chosen {
