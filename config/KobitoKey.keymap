@@ -2,8 +2,8 @@
  * 小人キー(無印) 個人用のキーマップ(コビトコネクト対応)
  *
  * BobTail-ESC のキーマップに合わせてある(Windows の日本語配列)。
- *   0 BASE / 1 FUNCTION(記号) / 2 NUMBER / 3 MOVE / 4 BLUETOOTH / 5 MOUSE
- *   6〜11 はコビトコネクトの「レイヤーを足す」用の空き
+ *   0 BASE / 1 FUNCTION(記号) / 2 NUMBER / 3 MOVE / 4 BLUETOOTH / 5 MOUSE / 6 SCROLL
+ *   7〜11 はコビトコネクトの「レイヤーを足す」用の空き
  */
 /* 無印の小人キーのキー配置(超・改と同じ並び+空きレイヤー) */
 #include <input/processors.dtsi>
@@ -104,10 +104,10 @@
 
         default_layer {
             bindings = <
-&kp Q      &kp W           &kp E             &kp R             &kp T        &kp Y                 &kp U          &kp I              &kp O          &kp P
-&kp A      &kp S           &kp D             &kp F             &kp G        &kp H                 &kp J          &kp K              &kp L          &kp JP_MINS
-&kp Z      &kp X           &kp C             &kp V             &kp B        &kp N                 &kp M          &kp COMMA          &kp DOT        &mt RIGHT_SHIFT JP_AT
-&kp LCTRL  &lt 4 LEFT_WIN  &lt 3 LANGUAGE_2  &lt 2 LANGUAGE_1  &lt 1 SPACE  &mt LEFT_SHIFT ENTER  &kp BACKSPACE  &kp RA(BACKSPACE)  &kp RIGHT_ALT  &kp RCTRL
+&kp Q        &kp W           &kp E             &kp R             &kp T        &kp Y                 &kp U          &kp I              &kp O          &kp P
+&kp A        &kp S           &kp D             &kp F             &kp G        &kp H                 &kp J          &kp K              &kp L          &kp JP_MINS
+&kp Z        &kp X           &kp C             &kp V             &kp B        &kp N                 &kp M          &kp COMMA          &kp DOT        &mt RIGHT_SHIFT JP_AT
+&lt 6 LCTRL  &lt 4 LEFT_WIN  &lt 3 LANGUAGE_2  &lt 2 LANGUAGE_1  &lt 1 SPACE  &mt LEFT_SHIFT ENTER  &kp BACKSPACE  &kp RA(BACKSPACE)  &kp RIGHT_ALT  &kp RCTRL
             >;
         };
 
@@ -161,11 +161,10 @@
             >;
         };
 
-        /* ここから下は、コビトコネクトの「レイヤーを足す」用の空き(status = "reserved")。
-         * 足すまでは無いのと同じ。 */
-
+        /* 左下の Ctrl の長押しの間だけ。右のボールがスクロールになる(BobTail と同じ)。
+         * ボールの役割は KobitoKey_left.overlay の kc_ball にある */
         layer6 {
-            status = "reserved";
+            label = "SCROLL";
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
@@ -173,6 +172,9 @@
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
+
+        /* ここから下は、コビトコネクトの「レイヤーを足す」用の空き(status = "reserved")。
+         * 足すまでは無いのと同じ。 */
 
         layer7 {
             status = "reserved";
