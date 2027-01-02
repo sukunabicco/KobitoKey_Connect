@@ -95,8 +95,9 @@
         idle-ms = <120>;
         scroll-x = <15 15>;
         scroll-y = <8 4>;
-        scroll-invert-x = <0 0>;
-        scroll-invert-y = <0 0>;     /* 実機で確かめた: 反転なしで合う(超改と同じ) */
+        /* 右は使う人の好みで縦横とも反転。左は反転なしで合う(実機で確かめた) */
+        scroll-invert-x = <1 0>;
+        scroll-invert-y = <1 0>;
         scroll-no-x = <0 0>;
         straight-lock = <0 0>;
         tick = <5 5>;
@@ -111,7 +112,7 @@
             mode = <1 3>;
             left-bindings = <&none>, <&none>, <&kp C_VOL_DN>, <&kp C_VOL_UP>;
         };
-        /* MOVE(英数のキーの長押し)の間だけ、右のボールでタブ切り替え(BobTail のエンコーダーの代わり)。
+        /* MOVE(Win のキーの長押し)の間だけ、右のボールでタブ切り替え(BobTail のエンコーダーの代わり)。
          * 並びは <左 右 下 上> */
         move {
             layer = <3>;
